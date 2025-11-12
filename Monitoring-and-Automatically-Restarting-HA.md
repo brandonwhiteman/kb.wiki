@@ -16,6 +16,12 @@
     winrm delete winrm/config/Listener?Address=*+Transport=HTTPS # If already created. Ok if it fails.
     winrm create winrm/config/Listener?Address=*+Transport=HTTPS '@{Hostname="'"$ENV:ComputerName"'";CertificateThumbprint="'"$($Cert.Thumbprint)"'"}'
 
+    # Check for listeners on host.
+    winrm enumerate winrm/config/Listener
+
+    # General troubleshooting
+    Restart-Service WinRMRestart-Service WinRM
+
 
     # On Client
     Set-Item WSMan:\localhost\Client\TrustedHosts -Value "whiteman-ha-server.tail6f714.ts.net" -Concatenate # Adds to trusted hosts.
@@ -28,6 +34,8 @@
     # Example connecting to PSRemoting
     Enter-PSSession -ComputerName whiteman-ha-server.tail6f714.ts.net -Credential (Get-Credential) # HTTP
     Enter-PSSession -ComputerName whiteman-ha-server.tail6f714.ts.net -UseSSL -Port 5986 -Credential (Get-Credential) -SessionOption (New-PSSessionOption -SkipCACheck -SkipCNCheck -SkipRevocationCheck) # HTTPS
+    # Another testing example
+    Invoke-Command -ComputerName whiteman-ha-server.tail6f714.ts.net -UseSSL -Port 5986 -Credential (Get-Credential) -ScriptBlock { hostname } -SessionOption (New-PSSessionOption -SkipCACheck -SkipCNCheck -SkipRevocationCheck)
 
     
 
