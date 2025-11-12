@@ -10,6 +10,10 @@
 3. Open the firewall for PowerShell Remoting over HTTPS: 
 > `New-NetFirewallRule -DisplayName "WinRM HTTPS over Tailscale" -Direction Inbound -Action Allow -Protocol TCP -LocalPort 5986 -RemoteAddress 100.0.0.0/8`
 
+    Get-Service WinRM
+    # Not sure if this is necessary
+    Set-Service WinRM -StartupType Automatic
+
     $Cert = New-SelfSignedCertificate `
         -DnsName "server.tailnet-yourname.ts.net" `
         -CertStoreLocation Cert:\LocalMachine\My
@@ -37,7 +41,25 @@
     # Another testing example
     Invoke-Command -ComputerName whiteman-ha-server.tail6f714.ts.net -UseSSL -Port 5986 -Credential (Get-Credential) -ScriptBlock { hostname } -SessionOption (New-PSSessionOption -SkipCACheck -SkipCNCheck -SkipRevocationCheck)
 
-    
+    # Untested, but a way to save creds without gui
+    $User = Read-Host "Enter username"
+    $Pass = Read-Host "Enter password" -AsSecureString
+    $Cred = New-Object System.Management.Automation.PSCredential ($User, $Pass)    
+
+
+
+    # TODO later for storing username and password securely
+    # One-time setup (run interactively)
+    Read-Host "Enter password" -AsSecureString | ConvertFrom-SecureString | Out-File "C:\Scripts\HASecretsPassword.txt"
+    # Later (non-interactive)
+    $User = "alert@example.com"
+    $SecurePassword = Get-Content "C:\Scripts\HASecretsPassword.txt" | ConvertTo-SecureString
+    $Cred = New-Object System.Management.Automation.PSCredential ($User, $SecurePassword)
+    # OR HOW TO IMMEDIATELY USE BUT IN MEMORY
+    $User = Read-Host "Enter username"
+    $Pass = Read-Host "Enter password" -AsSecureString
+    $Cred = New-Object System.Management.Automation.PSCredential ($User, $Pass)
+
 
 SSL version of PSRemoting is necessary/required if machines are not joined to a domain.
 https://superuser.com/questions/1885304/powershell-exe-does-not-prompt-for-credentials
