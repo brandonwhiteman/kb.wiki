@@ -94,7 +94,7 @@ This example shows how to route to another docker app. It also introduces the fi
 >   proxy:
 >     name: proxy
 
-3. Create the config file in `/etc/traefik/dynamic/internal.yml
+3. Create the dynamic config file in `/etc/traefik/dynamic/internal.yml
 
 http:
   routers:
@@ -125,6 +125,9 @@ http:
     insecure-transport:
       insecureSkipVerify: true
 ***
+
+4. Create the static config file in `/etc/traefik/dynamic/traefik.yml`. This can contain things like plugin configuration (e.g. https://plugins.traefik.io/plugins/62e97498e2bf06d4675b9443/real-ip-from-cloudflare-proxy-tunnel).
+5. `sudo docker compose up -d`
 
 Notes
 * Traefik does not need to be restarted when adding to the internal.yml config.
