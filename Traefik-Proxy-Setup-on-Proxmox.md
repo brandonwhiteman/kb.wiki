@@ -49,6 +49,7 @@ Example
     sudo cloudflared --config /etc/cloudflared/config.yml service install
 10. Now the service can be managed as usual
     systemctl start cloudflared.service
+    systemctl enable cloudflared.service
 
 Notes
 * Cloudflared has to be restarted when adding new ingresses.
