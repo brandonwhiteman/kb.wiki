@@ -50,6 +50,9 @@ Example
 10. Now the service can be managed as usual
     systemctl start cloudflared.service
 
+Notes
+* Cloudflared has to be restarted when adding new ingresses.
+
 
 ### Install Traefik (in Docker)
 Unverified instructions
@@ -122,6 +125,9 @@ http:
       insecureSkipVerify: true
 ***
 
+Notes
+* Traefik does not need to be restarted when adding to the internal.yml config.
+* It's useful to review the logs of the docker container when your changes to the config aren't populating.
 
 
 
