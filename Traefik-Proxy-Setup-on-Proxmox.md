@@ -51,6 +51,77 @@ Example
     systemctl start cloudflared.service
 
 
+### Install Traefik (in Docker)
+Unverified instructions
+1. Install docker-ce/docker-compose
+2. Create a docker compose file and up it (using `docker compose` NOT `docker-compose`).
+This example shows how to route to another docker app. It also introduces the file watcher for real config.
+> # docker-compose.yml
+> services:
+>   traefik:
+>     image: traefik:v3.6
+>     command:
+>       - "--providers.file.directory=/etc/traefik/dynamic"
+>       - "--providers.file.watch=true"
+>       - "--api.insecure=true"
+>       - "--providers.docker=true"
+>       - "--providers.docker.exposedbydefault=false"
+>       - "--providers.docker.network=proxy"
+>       - "--entryPoints.web.address=:80"
+>     networks:
+>       - proxy
+>     ports:
+>       - "80:80"
+>       - "8080:8080"
+>     volumes:
+>       - /var/run/docker.sock:/var/run/docker.sock
+>       - /etc/traefik/dynamic:/etc/traefik/dynamic:ro
+>   whoami:
+>     image: "traefik/whoami"
+>     restart: unless-stopped
+>     networks:
+>       - proxy
+>     labels:
+>       - "traefik.enable=true"
+>       - "traefik.http.routers.whoami.rule=Host(`whoami.bpw.co`)"
+>       - "traefik.http.routers.whoami.entrypoints=web"
+
+> networks:
+>   proxy:
+>     name: proxy
+
+3. Create the config file in `/etc/traefik/dynamic/internal.yml
+
+http:
+  routers:
+    synology-docs-router:
+      rule: "Host(`docs.bpw.co`) || Host(`d.bpw.co`)"
+      entryPoints:
+        - web
+      service: synology-docs-service
+    photos-router:
+      rule: "Host(`pics.bpw.co`) || Host(`photos.bpw.co`) || Host(`p.bpw.co`)"
+      entryPoints:
+        - web
+      service: photos-service
+  services:
+    synology-docs-service:
+      loadBalancer:
+        servers:
+          - url: "https://192.168.1.10:10003"
+        passHostHeader: true
+        serversTransport: insecure-transport
+    photos-service:
+      loadBalancer:
+        servers:
+          - url: "http://localhost"
+        passHostHeader: true
+        serversTransport: insecure-transport
+  serversTransports:
+    insecure-transport:
+      insecureSkipVerify: true
+***
+
 
 
 
