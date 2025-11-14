@@ -41,7 +41,7 @@ Example
 >     service: http://localhost
 >   - service: http_status:404
 
-7. After adding each ingress hostname, you must run `cloudflared tunnel route dns HOSTNAME`. Then this will appear as a CNAME on your cloudflare managed domain. TODO how to update or remove records.
+7. After adding each ingress hostname, you must run `cloudflared tunnel route dns <UUID or NAME> HOSTNAME`. Then this will appear as a CNAME on your cloudflare managed domain. TODO how to update or remove records.
 8. In order to productionize and run the cloudflared service automatically, I had to
     - move the config.yml and UUID.json (credentials file) from `~/.cloudflared/` to a new `/etc/cloudflared/` directory.
     - update the config.yml to point to the `/etc/cloudflared/UUID.json` version of the credentials.
