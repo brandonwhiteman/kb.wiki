@@ -1,6 +1,57 @@
 Used Ubuntu server VM (2GB RAM, 12GB HDD)
 ### Install Cloudflared
 * Installed directly via pkg.
+* Note that this approach is a completely locally managed version of cloudflare tunnels. You cannot manage them in the web UI at all, but can later perform a one-way migration if you choose.
+First setup repo to download
+1. sudo mkdir -p --mode=0755 /usr/share/keyrings
+2. This did not work as expected so instead of this, I did #3 and just added the repo as trusted.
+    curl -fsSL https://pkg.cloudflare.com/cloudflare-public-v2.gpg | sudo tee /usr/share/keyrings/cloudflare-public-v2.pgp >/dev/null
+    echo "deb [signed-by=/usr/share/keyrings/cloudflare-public-v2.gpg] https://pkg.cloudflare.com/cloudflared any main" | sudo tee /etc/apt/sources.list.d/cloudflared.list
+    sudo apt-get update && sudo apt-get install cloudflared
+3. Add repo as trusted in `/etc/apt/sources.list.d/cloudflared.list
+    deb [trusted=yes] https://pkg.cloudflare.com/cloudflared any main
+4. Login to generate login URL, then sign into cloudflare and approve.
+    cloudflared tunnel login
+5. Create tunnel
+    cloudflared tunnel create NAME # in my case I chose traefik-proxy
+6. Create/update the config file in ~/.cloudflared/config.yml (add ingress).
+Example
+
+> tunnel: dc5aa5ad-93b2-4605-b99a-8094c0f2364a
+> credentials-file: /etc/cloudflared/dc5aa5ad-93b2-4605-b99a-8094c0f2364a.json
+
+> ingress:
+>   - hostname: proxmox.bpw.co
+>     service: https://192.168.1.165:8006
+>   - hostname: traefik.bpw.co
+>     service: http://localhost:8080
+>   - hostname: proxy.bpw.co
+>     service: http://localhost
+>   - hostname: whois.bpw.co
+>     service: http://localhost
+>   - hostname: whoami.bpw.co
+>     service: http://localhost
+>   - hostname: docs.bpw.co
+>     service: http://localhost
+>   - hostname: synology.bpw.co
+>     service: http://localhost
+>   - hostname: d.bpw.co
+>     service: http://localhost
+>   - hostname: docs.bpw.co
+>     service: http://localhost
+>   - service: http_status:404
+
+7. After adding each ingress hostname, you must run `cloudflared tunnel route dns HOSTNAME`. Then this will appear as a CNAME on your cloudflare managed domain.
+8. In order to productionize and run the 
+
+
+
+
+
+During this process, I also installed/enabled SSH
+1. 
+    sudo systemctl enable --now ssh
+    
 
 Originally tried LXC container. This did not go well based on any instructions.
 
