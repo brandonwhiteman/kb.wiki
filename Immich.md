@@ -1,0 +1,55 @@
+#!/bin/bash
+VMID=10001
+VMNAME="postgres"
+ISO="local:iso/ubuntu-24.04.3-live-server-amd64.iso"
+STORAGE="local-zfs"
+DISK_SIZE="32"
+
+qm create $VMID \
+    --name $VMNAME \
+    --memory 4096 \
+    --cores 2 \
+    --net0 virtio,bridge=vmbr0 \
+    --scsihw virtio-scsi-single \
+    --agent 1 \
+    --ostype l26
+
+qm set $VMID --cdrom $ISO
+qm set $VMID --scsi0 $STORAGE:$DISK_SIZE --boot order=scsi0
+qm set $VMID --serial0 socket --vga serial0
+
+echo "VM $VMID ($VMNAME) created. Install Debian via console. After OS install, SSH in and run the inside‑VM script."
+
+
+-------------------
+
+
+set -e
+
+echo "=== Update & prerequisites ==="
+sudo apt update
+sudo apt install -y wget curl gnupg2 ca-certificates build-essential
+
+echo "=== Add PostgreSQL Apt repo ==="
+wget -qO- https://www.postgresql.org/media/keys/ACCC4CF8.asc | sudo tee /etc/apt/trusted.gpg.d/pg.asc
+echo "deb http://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main 18" | \
+  sudo tee /etc/apt/sources.list.d/pgdg.list
+
+sudo apt update
+
+echo "=== Install PostgreSQL 18 + pgvector ==="
+sudo apt install -y postgresql-18 postgresql-18-pgvector
+
+echo "=== Install VectorChord ==="
+ARCH=$(dpkg --print-architecture)
+# adjust version if newer
+VCHORD_VERSION="0.5.3"
+wget https://github.com/tensorchord/VectorChord/releases/download/${VCHORD_VERSION}/postgresql-18-vchord_${VCHORD_VERSION}-1_${ARCH}.deb
+sudo apt install -y ./postgresql-18-vchord_${VCHORD_VERSION}-1_${ARCH}.deb
+
+echo "=== Configure PostgreSQL to preload VectorChord ==="
+PG_CONF="/etc/postgresql/18/main/postgresql.conf"
+sudo sed -i "s/^#shared_preload_libraries =.*/shared_preload_libraries = 'vchord.so'/" $PG_CONF
+
+echo "=== Restart PostgreSQL ==="
+sudo systemctl restart postgresql
