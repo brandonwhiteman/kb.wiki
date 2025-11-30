@@ -75,7 +75,7 @@ connect with this username and pass, and a known default db.
 Create immich db
 
 sudo -u postgres psql 
-CREATE USER immich WITH PASSWORD 'yourStrongPassword';
+CREATE USER immich WITH PASSWORD 'yourStrongPassword' SUPERUSER;
 CREATE DATABASE immich OWNER immich;
 \c immich
 CREATE EXTENSION IF NOT EXISTS vchord CASCADE;
