@@ -56,12 +56,13 @@ sudo systemctl restart postgresql
 
 
 ----
-Enable remote access to postgres
+Enable remote access to postgres for the local network and tailscale
 sudo nano /etc/postgresql/18/main/postgresql.conf
 change: listen_addresses = '*' or listen_addresses = '0.0.0.0'
 
 sudo nano /etc/postgresql/18/main/pg_hba.conf
-host    all             all             192.168.1.0/24        md5
+host    all             all             192.168.1.0/24        scram-sha-256 #local
+host    all     all     100.64.0.0/10      scram-sha-256 #tailscale
 sudo systemctl restart postgresql
 
 Setup superuser
