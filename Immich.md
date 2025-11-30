@@ -53,3 +53,20 @@ sudo sed -i "s/^#shared_preload_libraries =.*/shared_preload_libraries = 'vchord
 
 echo "=== Restart PostgreSQL ==="
 sudo systemctl restart postgresql
+
+
+----
+Enable remote access to postgres
+sudo nano /etc/postgresql/18/main/postgresql.conf
+change: listen_addresses = '*' or listen_addresses = '0.0.0.0'
+
+sudo nano /etc/postgresql/18/main/pg_hba.conf
+host    all             all             192.168.1.0/24        md5
+sudo systemctl restart postgresql
+
+Setup superuser
+
+sudo -u postgres psql
+CREATE ROLE brandonwhiteman WITH LOGIN SUPERUSER CREATEDB CREATEROLE PASSWORD 'mypassword';
+connect with this username and pass, and a known default db.
+
