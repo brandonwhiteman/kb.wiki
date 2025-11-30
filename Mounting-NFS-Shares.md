@@ -1,0 +1,10 @@
+
+
+sudo apt install -y nfs-common
+sudo mkdir -p /mnt/photos
+sudo mount -t nfs -o rw,soft,bg,noatime,tcp,rsize=1048576,wsize=1048576 192.168.1.10:/volume1/Photos /mnt/photos
+
+
+
+didn't try alternative
+sudo mount -t nfs -o rw,soft,bg,noatime,rsize=65536,wsize=65536 192.168.1.10:/volume1/Photos /mnt/photos
