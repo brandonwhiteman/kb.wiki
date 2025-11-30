@@ -70,3 +70,22 @@ sudo -u postgres psql
 CREATE ROLE brandonwhiteman WITH LOGIN SUPERUSER CREATEDB CREATEROLE PASSWORD 'mypassword';
 connect with this username and pass, and a known default db.
 
+----
+Create immich db
+
+sudo -u postgres psql 
+CREATE USER immich WITH PASSWORD 'yourStrongPassword';
+CREATE DATABASE immich OWNER immich;
+\c immich
+CREATE EXTENSION IF NOT EXISTS vchord CASCADE;
+CREATE EXTENSION IF NOT EXISTS vector;
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
+CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
+
+I DIDN'T DO THESE YET
+echo "=== Performance tuning ==="
+sudo sed -i 's/#shared_buffers = 128MB/shared_buffers = 1GB/' $PG_CONF
+sudo sed -i 's/#work_mem = 4MB/work_mem = 16MB/' $PG_CONF
+sudo sed -i 's/#maintenance_work_mem = 64MB/maintenance_work_mem = 512MB/' $PG_CONF
+sudo sed -i 's/#wal_level = replica/wal_level = replica/' $PG_CONF
+sudo sed -i 's/#max_wal_size = 1GB/max_wal_size = 4GB/' $PG_CONF
