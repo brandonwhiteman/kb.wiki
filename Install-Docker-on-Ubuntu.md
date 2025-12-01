@@ -19,3 +19,8 @@ sudo apt update
 sudo apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
 sudo systemctl status docker
 sudo docker run hello-world
+
+fix permission error to not have to run under sudo
+sudo usermod -aG docker $USER
+newgrp docker
+now should be able to run docker ps etc.
