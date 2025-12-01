@@ -90,3 +90,8 @@ sudo sed -i 's/#work_mem = 4MB/work_mem = 16MB/' $PG_CONF
 sudo sed -i 's/#maintenance_work_mem = 64MB/maintenance_work_mem = 512MB/' $PG_CONF
 sudo sed -i 's/#wal_level = replica/wal_level = replica/' $PG_CONF
 sudo sed -i 's/#max_wal_size = 1GB/max_wal_size = 4GB/' $PG_CONF
+
+
+To Start
+
+docker compose up -d # in the ~/immich-app dir.
