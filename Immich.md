@@ -95,3 +95,10 @@ sudo sed -i 's/#max_wal_size = 1GB/max_wal_size = 4GB/' $PG_CONF
 To Start
 
 docker compose up -d # in the ~/immich-app dir.
+
+====
+Resources
+
+https://docs.immich.app/install/docker-compose
+https://docs.immich.app/administration/storage-template/
+https://docs.immich.app/administration/backup-and-restore/#asset-types-and-storage-locations
