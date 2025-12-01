@@ -1,0 +1,1 @@
+* Make Hertzbeat able to utilize Tailscale MagicDNS hostnames internally. https://chatgpt.com/s/t_692d17545af8819193b73b3f3d68440c
