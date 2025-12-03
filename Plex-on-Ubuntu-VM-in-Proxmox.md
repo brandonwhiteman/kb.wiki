@@ -4,6 +4,8 @@ Add one of the following lines to `/etc/fstab`. I experimented with both CIFS/SM
     # CIFS/SMB Mount Example for Media
     //192.168.1.10/Media /mnt/media cifs credentials=/etc/creds_media,vers=3.0,iocharset=utf8,soft,nounix,noserverino,echo_interval=10,uid=1000,gid=1000 0 0
     # NFS Mount Example for Media
+    
+192.168.1.10:/volume1/Media /mnt/media-nfs nfs ro,soft,bg,noatime,tcp,rsize=1048576,wsize=1048576,_netdev 0 0
 
     # Plex Config/Data
     UUID=ea73f1e7-3076-4de0-ac89-7e1e8b0ea6ef /mnt/data ext4 defaults 0 2
