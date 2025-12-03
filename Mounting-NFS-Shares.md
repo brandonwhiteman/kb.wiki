@@ -13,3 +13,9 @@ NAS_IP:/volume1/Photos  /mnt/photos  nfs  rw,hard,bg,noatime,tcp,rsize=1048576,w
 
 didn't try alternative
 sudo mount -t nfs -o rw,soft,bg,noatime,rsize=65536,wsize=65536 192.168.1.10:/volume1/Photos /mnt/photos
+
+
+--- 
+Unmount
+
+     umount /mount/point
