@@ -5,8 +5,8 @@ Ensure pre-requisites are installed.
 
 Create mount and test.
 
-sudo mkdir -p /mnt/photos
-sudo mount -t nfs -o rw,soft,bg,noatime,tcp,rsize=1048576,wsize=1048576 192.168.1.10:/volume1/Photos /mnt/photos
+    sudo mkdir -p /mnt/photos
+    sudo mount -t nfs -o rw,soft,bg,noatime,tcp,rsize=1048576,wsize=1048576 192.168.1.10:/volume1/Photos /mnt/photos
 
 ---
 Make permanent
