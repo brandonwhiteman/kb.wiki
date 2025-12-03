@@ -1,6 +1,10 @@
 
+Ensure pre-requisites are installed.
 
-sudo apt install -y nfs-common
+    sudo apt update && sudo apt install nfs-common OR sudo apt install -y nfs-common
+
+Create mount and test.
+
 sudo mkdir -p /mnt/photos
 sudo mount -t nfs -o rw,soft,bg,noatime,tcp,rsize=1048576,wsize=1048576 192.168.1.10:/volume1/Photos /mnt/photos
 
