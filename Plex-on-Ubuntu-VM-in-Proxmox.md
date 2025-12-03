@@ -17,33 +17,41 @@ Add script to `/usr/local/bin/myscript.sh` and allow execution.
     sudo chmod +x /usr/local/bin/myscript.sh
 
 
-sudo nano /etc/systemd/system/media_mount_monitor.service
+    sudo nano /etc/systemd/system/media_mount_monitor.service
 
-[Unit]
-Description=Runs a script to monitor the remote mounts (SMB/NFS) for media files for Plex.
+    [Unit]
+    Description=Runs a script to monitor the remote mounts (SMB/NFS) for media files for Plex.
 
-[Service]
-Type=oneshot
-ExecStart=/usr/local/bin/media_mount_monitor_nfs.sh
-User=root
-
-
-sudo nano /etc/systemd/system/media_mount_monitor.timer
-
-[Unit]
-Description=Runs media mount monitoring script regularly.
-
-[Timer]
-# Runs at every minute at 00s, and at every minute at 30s
-OnCalendar=*-*-* *:*:00
-OnCalendar=*-*-* *:*:30
-Unit=media_mount_monitor.service
-Persistent=false
-
-[Install]
-WantedBy=timers.target
+    [Service]
+    Type=oneshot
+    ExecStart=/usr/local/bin/media_mount_monitor_nfs.sh
+    User=root
 
 
-Enable and start
-sudo systemctl daemon-reload
-sudo systemctl enable --now myscript.timer
+    sudo nano /etc/systemd/system/media_mount_monitor.timer
+
+    [Unit]
+    Description=Runs media mount monitoring script regularly.
+
+    [Timer]
+    # Runs at every minute at 00s, and at every minute at 30s
+    OnCalendar=*-*-* *:*:00
+    OnCalendar=*-*-* *:*:30
+    Unit=media_mount_monitor.service
+    Persistent=false
+
+    [Install]
+    WantedBy=timers.target
+
+
+    Enable and start
+    sudo systemctl daemon-reload
+    sudo systemctl enable --now myscript.timer
+
+Tail Logs
+
+    # Recent
+    journalctl -u myscript.service -u myscript.timer
+
+    # Live
+    journalctl -u myscript.service -f
